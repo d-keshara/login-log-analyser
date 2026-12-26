@@ -73,6 +73,8 @@ To try the tool on safe, made-up logs, open the folder in a terminal and run:
 python demo.py
 ```
 
+On Windows you can also double-click `demo.py`. The report opens in your browser, and the window waits until you press Enter.
+
 ## 4. Quick start
 
 ### Windows, without commands

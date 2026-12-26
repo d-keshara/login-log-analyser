@@ -4,8 +4,10 @@ Run: python demo.py
 Every address is from the ranges reserved for documentation, so none belongs to anyone.
 """
 
+import os
 import subprocess
 import sys
+import webbrowser
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -70,5 +72,27 @@ def main():
         sys.exit("The demo did not work: the made-up attacks were not found.")
 
 
+def run_in_window():
+    """Keep the window open: Windows closes it when a double-clicked script ends."""
+    code = 1
+    try:
+        main()
+        code = 0
+        webbrowser.open((FOLDER / "report.html").as_uri())
+    except SystemExit as error:
+        print(f"\n{error}")
+    except OSError as error:
+        print(f"\nThe demo did not work: {error}")
+    try:
+        input("\nPress Enter to close. ")
+    except (EOFError, KeyboardInterrupt):
+        pass
+    sys.exit(code)
+
+
 if __name__ == "__main__":
-    main()
+    # Automatic runs have no keyboard, so they never wait.
+    if os.name == "nt" and sys.stdin.isatty() and sys.stdout.isatty():
+        run_in_window()
+    else:
+        main()
