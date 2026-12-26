@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+
+# Reports and logs contain personal data, so they stay out of Git.
+reports/
+*.log
+*.log.*
+*.gz
